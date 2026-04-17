@@ -131,6 +131,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html {
+  overflow-x: hidden;
+}
+
 body {
   font-family: var(--font-primary);
   background-color: var(--color-bg);
@@ -138,6 +142,7 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   min-height: 100vh;
+  overflow-x: hidden;
 }
 
 /* ============================================
@@ -515,7 +520,7 @@ body {
 
 .gains-table-header {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr 110px 110px;
   gap: var(--space-3);
   margin-bottom: var(--space-3);
   padding-bottom: var(--space-2);
@@ -541,7 +546,7 @@ body {
 
 .gains-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr 110px 110px;
   gap: var(--space-3);
   padding: var(--space-2) 0;
   align-items: center;
@@ -573,7 +578,6 @@ body {
   font-weight: 600;
   text-align: right;
   white-space: nowrap;
-  min-width: 90px;
 }
 
 .gains-card--pre .gains-row-value {
@@ -1121,6 +1125,7 @@ body {
   font-size: 13px;
   line-height: 1.6;
   width: 290px;
+  max-width: min(290px, calc(100vw - 32px));
   z-index: 999;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.10);
   pointer-events: auto;
@@ -1401,14 +1406,42 @@ body {
 
   .gains-table-header {
     gap: var(--space-2);
+    grid-template-columns: 1fr 75px 75px;
   }
 
   .gains-row {
     gap: var(--space-2);
+    grid-template-columns: 1fr 75px 75px;
+  }
+
+  /* ---- Tooltip mobile fix ---- */
+  /* Make page-title-row the positioning context so the tooltip
+     is bounded by the content column, not the tiny inline link */
+  .page-title-row {
+    position: relative;
+  }
+
+  .tooltip-container {
+    position: static;     /* no longer the offset parent */
+  }
+
+  .tooltip-box {
+    left: 0;              /* aligns with content left edge */
+    right: auto;
+    width: min(290px, 100%);   /* never wider than available content */
+    max-width: none;
+  }
+
+  /* Shift arrow right to point at "How it works?" (~120px from left) */
+  .tooltip-box::before {
+    left: 108px;
+  }
+
+  [data-theme="light"] .tooltip-box::before {
+    left: 108px;
   }
 
   .gains-row-value {
-    min-width: 70px;
     font-size: 13px;
   }
 
@@ -1458,6 +1491,60 @@ body {
 
   .disclaimer-list li {
     font-size: 13px;
+  }
+}
+
+/* ============================================
+   Responsive - Extra-Small Mobile (≤ 380px)
+   Covers 320px devices (Galaxy S5, iPhone SE 1st gen)
+   ============================================ */
+
+@media (max-width: 380px) {
+  .main-content {
+    padding: var(--space-2) var(--space-2);
+  }
+
+  .gains-card {
+    padding: 12px;
+  }
+
+  /* Tight 3-col grid: 1fr + 62px + 62px → ~128px for label, fits "Net Capital Gains" */
+  .gains-table-header {
+    gap: 6px;
+    grid-template-columns: 1fr 62px 62px;
+  }
+
+  .gains-row {
+    gap: 6px;
+    grid-template-columns: 1fr 62px 62px;
+  }
+
+  .gains-table-header-label {
+    font-size: 11px;
+  }
+
+  .gains-row-label {
+    font-size: 12px;
+  }
+
+  .gains-row-value {
+    font-size: 12px;
+  }
+
+  .realised-label {
+    font-size: 12px;
+  }
+
+  .realised-value {
+    font-size: 18px;
+  }
+
+  .savings-text {
+    font-size: 12px;
+  }
+
+  .page-title {
+    font-size: 16px;
   }
 }
 
