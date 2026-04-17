@@ -1,0 +1,1473 @@
+/* ============================================
+   KoinX Tax Loss Harvesting - Global Styles
+   ============================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ============================================
+   Design Tokens - Dark Theme (Default)
+   ============================================ */
+:root,
+[data-theme="dark"] {
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --color-bg: #0D1421;
+  --color-surface: #131D2E;
+  --color-surface-elevated: #1A2640;
+  --color-surface-card: #16202F;
+  --color-white: #FFFFFF;
+
+  --color-blue-primary: #1C6DEA;
+  --color-blue-dark: #1456C4;
+  --color-blue-light: rgba(28, 109, 234, 0.15);
+
+  --color-text-primary: #FFFFFF;
+  --color-text-secondary: #8BA3C7;
+  --color-text-muted: #516888;
+  --color-text-on-blue: #FFFFFF;
+  --color-text-on-blue-secondary: rgba(255, 255, 255, 0.8);
+
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-medium: rgba(255, 255, 255, 0.12);
+  --color-border-light: rgba(255, 255, 255, 0.05);
+
+  --color-gain-positive: #0FAC87;
+  --color-gain-negative: #EF4444;
+
+  --color-koinx-blue: #1C6DEA;
+  --color-koinx-orange: #F97316;
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 4px 24px rgba(0, 0, 0, 0.5);
+  --shadow-header: 0 1px 0 rgba(255, 255, 255, 0.06);
+
+  /* Skeleton */
+  --skeleton-from: #1A2640;
+  --skeleton-to: #16202F;
+
+  /* Toggle */
+  --toggle-track-bg: #1A2640;
+  --toggle-track-border: rgba(255,255,255,0.15);
+  --toggle-thumb-bg: #1C6DEA;
+  --toggle-sun-color: #94A3B8;
+  --toggle-moon-color: #FFFFFF;
+}
+
+/* ============================================
+   Design Tokens - Light Theme
+   ============================================ */
+[data-theme="light"] {
+  --color-bg: #F0F3FA;
+  --color-surface: #FFFFFF;
+  --color-surface-elevated: #F0F3FA;
+  --color-surface-card: #F8FAFC;
+  --color-white: #FFFFFF;
+
+  --color-blue-primary: #1C6DEA;
+  --color-blue-dark: #1456C4;
+  --color-blue-light: rgba(28, 109, 234, 0.08);
+
+  --color-text-primary: #0F1728;
+  --color-text-secondary: #64748B;
+  --color-text-muted: #94A3B8;
+  --color-text-on-blue: #FFFFFF;
+  --color-text-on-blue-secondary: rgba(255, 255, 255, 0.85);
+
+  --color-border: #E2E8F0;
+  --color-border-medium: #CBD5E1;
+  --color-border-light: #F1F5F9;
+
+  --color-gain-positive: #059669;
+  --color-gain-negative: #DC2626;
+
+  --color-koinx-blue: #1C6DEA;
+  --color-koinx-orange: #F97316;
+
+  --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card-hover: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --shadow-header: 0 1px 0 rgba(0, 0, 0, 0.08);
+
+  /* Skeleton */
+  --skeleton-from: #E2E8F0;
+  --skeleton-to: #F1F5F9;
+
+  /* Toggle */
+  --toggle-track-bg: #E2E8F0;
+  --toggle-track-border: #CBD5E1;
+  --toggle-thumb-bg: #1C6DEA;
+  --toggle-sun-color: #F59E0B;
+  --toggle-moon-color: #94A3B8;
+}
+
+:root {
+  --font-primary: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Border radius */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-primary);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+}
+
+/* ============================================
+   Layout
+   ============================================ */
+
+.app-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg);
+}
+
+.main-content {
+  flex: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-6);
+  width: 100%;
+}
+
+/* ============================================
+   Header / Navbar
+   ============================================ */
+
+.navbar {
+  background: var(--color-surface);
+  box-shadow: var(--shadow-header);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.navbar-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  text-decoration: none;
+}
+
+.logo-text {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo-koin {
+  color: var(--color-koinx-blue);
+}
+
+.logo-x {
+  color: var(--color-koinx-orange);
+}
+
+.logo-registered {
+  font-size: 10px;
+  color: var(--color-koinx-orange);
+  vertical-align: super;
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.navbar-menu-btn {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: var(--space-2);
+  color: var(--color-text-secondary);
+  transition: color var(--transition-fast);
+}
+
+.navbar-menu-btn:hover {
+  color: var(--color-text-primary);
+}
+
+/* ============================================
+   Segmented Pill Theme Toggle
+   ============================================ */
+
+.theme-pill-toggle {
+  display: flex;
+  align-items: center;
+  background: #E5E7EB;
+  border-radius: 100px;
+  padding: 3px;
+  gap: 1px;
+  transition: background var(--transition-normal);
+}
+
+[data-theme="dark"] .theme-pill-toggle {
+  background: #1E293B;
+}
+
+.theme-pill-btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: background var(--transition-normal);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Active state — white elevated circle */
+.theme-pill-btn--active {
+  background: #FFFFFF;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18), 0 0px 1px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="dark"] .theme-pill-btn--active {
+  background: #334155;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+.theme-pill-btn:hover:not(.theme-pill-btn--active) {
+  background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] .theme-pill-btn:hover:not(.theme-pill-btn--active) {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.theme-pill-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+/* ============================================
+   Page Title Section
+   ============================================ */
+
+.page-header {
+  margin-bottom: var(--space-4);
+}
+
+.page-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+.how-it-works-link {
+  color: var(--color-blue-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color var(--transition-fast), opacity var(--transition-fast);
+  position: relative;
+  cursor: pointer;
+}
+
+.how-it-works-link:hover {
+  color: #4D9FFF;
+  opacity: 0.9;
+}
+
+/* Active state — when tooltip is open */
+.how-it-works-link.active {
+  color: #4D9FFF;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+
+/* ============================================
+   Disclaimer Accordion
+   ============================================ */
+
+.disclaimer-accordion {
+  border: 1.5px solid var(--color-blue-primary);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  margin-bottom: var(--space-5);
+  overflow: hidden;
+  transition: box-shadow var(--transition-normal);
+}
+
+.disclaimer-accordion:hover {
+  box-shadow: 0 0 0 3px rgba(28, 109, 234, 0.12);
+}
+
+.disclaimer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4);
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: none;
+  width: 100%;
+  text-align: left;
+  transition: background var(--transition-fast);
+}
+
+.disclaimer-header:hover {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.disclaimer-header-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.disclaimer-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--color-blue-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--color-blue-primary);
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.disclaimer-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.disclaimer-chevron {
+  color: var(--color-text-secondary);
+  transition: transform var(--transition-normal);
+  flex-shrink: 0;
+}
+
+.disclaimer-chevron.open {
+  transform: rotate(180deg);
+}
+
+.disclaimer-body {
+  border-top: 1px solid var(--color-border);
+  padding: var(--space-4) var(--space-5);
+  animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.disclaimer-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.disclaimer-list li {
+  font-size: 13.5px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+  padding-left: var(--space-4);
+  position: relative;
+}
+
+.disclaimer-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: var(--color-blue-primary);
+  font-weight: 700;
+}
+
+/* ============================================
+   Capital Gains Cards
+   ============================================ */
+
+.gains-cards-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+.gains-card {
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Pre-Harvesting Card */
+.gains-card--pre {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+}
+
+/* After Harvesting Card */
+.gains-card--after {
+  background: var(--color-blue-primary);
+  color: var(--color-text-on-blue);
+}
+
+.gains-card--after::before {
+  content: '';
+  position: absolute;
+  top: -40px;
+  right: -40px;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+}
+
+.gains-card--after::after {
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -20px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.gains-card-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: var(--space-4);
+}
+
+.gains-card--pre .gains-card-title {
+  color: var(--color-text-primary);
+}
+
+.gains-card--after .gains-card-title {
+  color: var(--color-text-on-blue);
+}
+
+/* Gains Table */
+.gains-table {
+  width: 100%;
+}
+
+.gains-table-header {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+}
+
+.gains-table-header-label {
+  font-size: 12px;
+  font-weight: 500;
+  text-align: right;
+}
+
+.gains-card--pre .gains-table-header-label {
+  color: var(--color-text-secondary);
+}
+
+.gains-card--after .gains-table-header-label {
+  color: var(--color-text-on-blue-secondary);
+}
+
+.gains-table-header-label:first-child {
+  text-align: left;
+}
+
+.gains-row {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  align-items: center;
+}
+
+.gains-row + .gains-row {
+  border-top: 1px solid var(--color-border-light);
+}
+
+.gains-card--after .gains-row + .gains-row {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+.gains-row-label {
+  font-size: 13.5px;
+  font-weight: 400;
+}
+
+.gains-card--pre .gains-row-label {
+  color: var(--color-text-secondary);
+}
+
+.gains-card--after .gains-row-label {
+  color: var(--color-text-on-blue-secondary);
+}
+
+.gains-row-value {
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
+  min-width: 90px;
+}
+
+.gains-card--pre .gains-row-value {
+  color: var(--color-text-primary);
+}
+
+.gains-card--after .gains-row-value {
+  color: var(--color-text-on-blue);
+}
+
+.gains-row-value.is-loss {
+  color: #FC8181;
+}
+
+.gains-card--after .gains-row-value.is-loss {
+  color: #FCA5A5;
+}
+
+/* Divider */
+.gains-divider {
+  height: 1px;
+  background: var(--color-border);
+  margin: var(--space-3) 0;
+}
+
+.gains-card--after .gains-divider {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Net Capital Gains row */
+.gains-row--net .gains-row-label {
+  font-weight: 600;
+}
+
+.gains-card--pre .gains-row--net .gains-row-label {
+  color: var(--color-text-primary);
+}
+
+.gains-card--after .gains-row--net .gains-row-label {
+  color: var(--color-white);
+}
+
+.gains-card--after .gains-row--net .gains-row-value {
+  color: var(--color-white);
+}
+
+/* Realised Capital Gains */
+.realised-section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.gains-card--after .realised-section {
+  border-top-color: rgba(255, 255, 255, 0.25);
+}
+
+.realised-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.realised-label {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gains-card--pre .realised-label {
+  color: var(--color-text-primary);
+}
+
+.gains-card--after .realised-label {
+  color: var(--color-white);
+}
+
+.realised-value {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.gains-card--pre .realised-value {
+  color: var(--color-text-primary);
+}
+
+.gains-card--after .realised-value {
+  color: var(--color-white);
+}
+
+/* Savings Message */
+.savings-message {
+  margin-top: var(--space-4);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  padding: var(--space-3) var(--space-4);
+  backdrop-filter: blur(4px);
+  animation: fadeInUp 0.4s ease;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.savings-emoji {
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.savings-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-white);
+}
+
+.savings-amount {
+  font-weight: 800;
+}
+
+/* ============================================
+   Holdings Section
+   ============================================ */
+
+.holdings-section {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.holdings-header {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.holdings-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+}
+
+/* Table — no scrollbar, fixed layout */
+.holdings-table-wrapper {
+  overflow: visible;
+  width: 100%;
+}
+
+.holdings-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+/* Column widths — tuned to fit without overflow */
+.holdings-table .th-checkbox  { width: 44px; }
+.holdings-table .col-asset    { width: 22%; }
+.holdings-table .col-holdings { width: 20%; }
+.holdings-table .col-price    { width: 14%; }
+.holdings-table .col-gain     { width: 17%; }
+.holdings-table .col-sell     { width: 13%; }
+
+.holdings-table thead th {
+  background: var(--color-surface-elevated);
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-border);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.holdings-table thead th:last-child,
+.holdings-table thead th:nth-child(5),
+.holdings-table thead th:nth-child(6) {
+  text-align: right;
+}
+
+.holdings-table thead th:nth-child(4) {
+  text-align: right;
+}
+
+.holdings-table thead th.th-checkbox {
+  width: 44px;
+  padding-right: var(--space-2);
+}
+
+.holdings-table tbody tr {
+  border-bottom: 1px solid var(--color-border-light);
+  transition: background var(--transition-fast);
+}
+
+.holdings-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.holdings-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="light"] .holdings-table tbody tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.holdings-table tbody tr.row-selected {
+  background: rgba(28, 109, 234, 0.12);
+}
+
+.holdings-table tbody tr.row-selected:hover {
+  background: rgba(28, 109, 234, 0.18);
+}
+
+.holdings-table tbody td {
+  padding: var(--space-3) var(--space-3);
+  vertical-align: middle;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ============================================
+   Custom Checkbox — Image 1 style
+   Rounded blue square, white checkmark / white dash
+   ============================================ */
+
+.custom-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  border: 2px solid var(--color-border-medium);
+  background: transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 150ms ease, border-color 150ms ease;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.custom-checkbox:hover {
+  border-color: var(--color-blue-primary);
+}
+
+/* Checked state — blue fill + white checkmark */
+.custom-checkbox:checked {
+  background: var(--color-blue-primary);
+  border-color: var(--color-blue-primary);
+}
+
+.custom-checkbox:checked::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 9px;
+  border: 2px solid #FFFFFF;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg) translate(-1px, -1px);
+  display: block;
+}
+
+/* Indeterminate state — blue fill + white horizontal dash */
+.custom-checkbox:indeterminate {
+  background: var(--color-blue-primary);
+  border-color: var(--color-blue-primary);
+}
+
+.custom-checkbox:indeterminate::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 2px;
+  background: #FFFFFF;
+  border-radius: 2px;
+  display: block;
+}
+
+/* Asset cell */
+.asset-cell {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 160px;
+}
+
+.asset-logo {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+}
+
+.asset-logo-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366F1, #8B5CF6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+  border: 1px solid var(--color-border);
+}
+
+.asset-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.asset-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+}
+
+.asset-symbol {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Holdings cell */
+.holdings-cell {
+  text-align: right;
+}
+
+.holdings-amount {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  display: block;
+  white-space: nowrap;
+}
+
+.holdings-price {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  display: block;
+  white-space: nowrap;
+}
+
+/* Value cell */
+.value-cell {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Gain cell */
+.gain-cell {
+  text-align: right;
+}
+
+.gain-value {
+  font-size: 13.5px;
+  font-weight: 700;
+  display: block;
+  white-space: nowrap;
+}
+
+.gain-balance {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  display: block;
+  white-space: nowrap;
+}
+
+.gain-value.positive {
+  color: var(--color-gain-positive);
+}
+
+.gain-value.negative {
+  color: var(--color-gain-negative);
+}
+
+.gain-value.zero {
+  color: var(--color-text-muted);
+}
+
+/* Amount to sell cell */
+.sell-cell {
+  text-align: right;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.sell-cell.has-value {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+/* ============================================
+   View All Button
+   ============================================ */
+
+.view-all-section {
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.view-all-btn {
+  background: none;
+  border: none;
+  color: var(--color-blue-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: var(--font-primary);
+  transition: color var(--transition-fast);
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.view-all-btn:hover {
+  color: var(--color-blue-dark);
+}
+
+/* ============================================
+   Loading State
+   ============================================ */
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  gap: var(--space-4);
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--color-border);
+  border-top-color: var(--color-blue-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+/* ============================================
+   Error State
+   ============================================ */
+
+.error-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-8) var(--space-4);
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.error-icon {
+  font-size: 40px;
+}
+
+.error-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.error-message {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.retry-btn {
+  padding: var(--space-2) var(--space-5);
+  background: var(--color-blue-primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  font-family: var(--font-primary);
+}
+
+.retry-btn:hover {
+  background: var(--color-blue-dark);
+}
+
+/* ============================================
+   Tooltip (for "How it works")
+   ============================================ */
+
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+}
+
+/* Dark theme (default) → white tooltip */
+.tooltip-box {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  background: #FFFFFF;
+  color: #1A2640;
+  border: 1px solid rgba(0, 0, 0, 0.10);
+  padding: 14px 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  width: 290px;
+  z-index: 999;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18), 0 2px 8px rgba(0, 0, 0, 0.10);
+  pointer-events: auto;
+  animation: fadeIn 0.15s ease;
+}
+
+.tooltip-box p {
+  color: #374151;
+  font-size: 13px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.tooltip-know-more {
+  display: inline-block;
+  margin-top: 8px;
+  color: #1C6DEA;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.tooltip-know-more:hover {
+  color: #1558C0;
+  text-decoration: underline;
+}
+
+/* Arrow — dark theme (white card) */
+.tooltip-box::before {
+  content: '';
+  position: absolute;
+  top: -5px;
+  left: 14px;
+  width: 10px;
+  height: 10px;
+  background: #FFFFFF;
+  border-left: 1px solid rgba(0, 0, 0, 0.10);
+  border-top: 1px solid rgba(0, 0, 0, 0.10);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+
+/* Light theme → dark tooltip (inverted) */
+[data-theme="light"] .tooltip-box {
+  background: #1A2640;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.20);
+}
+
+[data-theme="light"] .tooltip-box p {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+[data-theme="light"] .tooltip-know-more {
+  color: #60A5FA;
+}
+
+[data-theme="light"] .tooltip-know-more:hover {
+  color: #93C5FD;
+}
+
+[data-theme="light"] .tooltip-box::before {
+  background: #1A2640;
+  border-left-color: rgba(255, 255, 255, 0.12);
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+/* Click outside overlay */
+.tooltip-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  cursor: default;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ============================================
+   Skeleton loading animation
+   ============================================ */
+
+.skeleton {
+  background: linear-gradient(90deg, var(--skeleton-from) 25%, var(--skeleton-to) 50%, var(--skeleton-from) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 4px;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* ============================================
+   Holdings Desktop / Mobile View Toggles
+   ============================================ */
+
+/* Desktop table — visible by default, hidden on mobile */
+.holdings-desktop-view {
+  display: block;
+}
+
+/* Mobile list — hidden by default, shown on mobile */
+.holdings-mobile-view {
+  display: none;
+}
+
+/* ============================================
+   Mobile Table Header (used in mobile view)
+   ============================================ */
+
+.mobile-table-header {
+  display: grid;
+  grid-template-columns: 24px 40px 1fr auto;
+  gap: 10px;
+  padding: 10px 16px;
+  background: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+/* ============================================
+   Mobile Holding Row
+   ============================================ */
+
+.mobile-holding-row {
+  display: grid;
+  grid-template-columns: 24px 40px 1fr auto;
+  gap: 10px;
+  padding: 12px 16px;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border-light);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+}
+
+.mobile-holding-row:last-child {
+  border-bottom: none;
+}
+
+.mobile-holding-row:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="light"] .mobile-holding-row:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.mobile-holding-row.mobile-row-selected {
+  background: rgba(28, 109, 234, 0.12);
+}
+
+.mobile-holding-row.mobile-row-selected:hover {
+  background: rgba(28, 109, 234, 0.18);
+}
+
+.mobile-row-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mobile-row-asset {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.mobile-row-asset .asset-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+
+.mobile-row-holdings {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  text-align: right;
+}
+
+.mobile-row-holdings .holdings-amount {
+  font-size: 13.5px;
+}
+
+.mobile-row-holdings .holdings-price {
+  font-size: 12px;
+}
+
+/* ============================================
+   th-sub — sub-label under Holdings header
+   ============================================ */
+
+.th-sub {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+
+/* ============================================
+   Selected count badge
+   ============================================ */
+
+.selected-count {
+  font-size: 13px;
+  color: var(--color-blue-primary);
+  font-weight: 600;
+}
+
+/* ============================================
+   Responsive - Tablet (≤ 900px)
+   ============================================ */
+
+@media (max-width: 900px) {
+  /* Stack capital gains cards vertically */
+  .gains-cards-row {
+    grid-template-columns: 1fr;
+  }
+
+  .main-content {
+    padding: var(--space-4) var(--space-4);
+  }
+}
+
+/* ============================================
+   Responsive - Mobile (≤ 640px)
+   ============================================ */
+
+@media (max-width: 640px) {
+  /* Navbar */
+  .navbar-inner {
+    padding: 0 var(--space-4);
+  }
+
+  /* Show hamburger, hide theme toggle on very small screens
+     — keep toggle visible but make it smaller */
+  .navbar-menu-btn {
+    display: flex;
+  }
+
+  /* Page header */
+  .page-title {
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .page-title-row {
+    gap: var(--space-2);
+  }
+
+  /* Main content padding */
+  .main-content {
+    padding: var(--space-3) var(--space-3);
+  }
+
+  /* Card stack (already 1-col at 900px, fine-tune padding) */
+  .gains-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  .gains-table-header {
+    gap: var(--space-2);
+  }
+
+  .gains-row {
+    gap: var(--space-2);
+  }
+
+  .gains-row-value {
+    min-width: 70px;
+    font-size: 13px;
+  }
+
+  .gains-row-label {
+    font-size: 13px;
+  }
+
+  .realised-value {
+    font-size: 20px;
+  }
+
+  .realised-label {
+    font-size: 13px;
+  }
+
+  .savings-text {
+    font-size: 13px;
+  }
+
+  /* Holdings section */
+  .holdings-header {
+    padding: var(--space-4) var(--space-4) var(--space-3);
+  }
+
+  .holdings-title {
+    font-size: 16px;
+  }
+
+  /* Switch to mobile view */
+  .holdings-desktop-view {
+    display: none;
+  }
+
+  .holdings-mobile-view {
+    display: block;
+  }
+
+  /* View all button */
+  .view-all-section {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  /* Disclaimer */
+  .disclaimer-body {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .disclaimer-list li {
+    font-size: 13px;
+  }
+}
+
+/* ============================================
+   Utility Classes
+   ============================================ */
+
+.text-right { text-align: right; }
+.text-center { text-align: center; }
+.font-bold { font-weight: 700; }
+.hidden { display: none; }
+
+
