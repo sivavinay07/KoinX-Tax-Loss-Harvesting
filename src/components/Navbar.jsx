@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 
 export default function Navbar() {
-  const [isDark, setIsDark] = useState(true);
+  const [isDark, setIsDark] = useState(false);
 
   // Apply theme on mount and toggle
   useEffect(() => {
@@ -10,7 +10,7 @@ export default function Navbar() {
 
   // Set initial theme attribute on mount
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark');
+    document.documentElement.setAttribute('data-theme', 'light');
   }, []);
 
 
