@@ -6,7 +6,7 @@
 
 ## 🚀 Live Demo
 
-🔗 [View Deployed App](https://koinx-tax-loss-harvesting.vercel.app) *(update link after deployment)*
+🔗 [View Deployed App](https://koin-x-tax-loss-harvesting-six.vercel.app/)
 
 ---
 
